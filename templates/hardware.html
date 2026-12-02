@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import enlaces %}
+{% block titulo %}La computadora{% endblock %}
+{% block contenido %}
+<p class="etiqueta">Parte 1</p>
+<h1>Las partes de una computadora</h1>
+<p>Una computadora recibe datos (entrada), los procesa, los guarda y entrega resultados (salida).</p>
+<nav class="indice">
+  {% for c in componentes %}<a href="#{{ c.id }}">{{ c.nombre }}</a>{% endfor %}
+  <a href="#so">Sistema operativo</a>
+</nav>
+{% for c in componentes %}
+<article class="tarjeta" id="{{ c.id }}">
+  <h2>{{ c.nombre }}</h2>
+  <p><strong>{{ c.resumen }}</strong></p>
+  <ul>{% for f in c.funciones %}<li>{{ f }}</li>{% endfor %}</ul>
+  <p class="nota"><b>Relación con el sistema operativo:</b> {{ c.relacion }}</p>
+  <h3>Videos del tema</h3>
+  {{ enlaces(c.videos) }}
+</article>
+{% endfor %}
+<section id="so">
+  <h2>El sistema operativo: quien coordina todo</h2>
+  <p>Es el software que administra el hardware y permite que los programas lo usen. Ejemplos: Windows, Linux y macOS.</p>
+  <div class="rejilla">
+    {% for nombre, texto in so.funciones %}<div class="tarjeta"><h3>{{ nombre }}</h3><p>{{ texto }}</p></div>{% endfor %}
+  </div>
+  {{ enlaces(so.videos) }}
+  <a class="boton" href="/servidor">Continuar a la parte 2</a>
+</section>
+{% endblock %}
