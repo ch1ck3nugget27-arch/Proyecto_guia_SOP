@@ -1,0 +1,7 @@
+{% macro enlaces(videos) %}
+<ul class="videos">
+  {% for titulo, url in videos %}
+  <li><a href="{{ url }}" target="_blank" rel="noopener">▶ {{ titulo }}</a></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
