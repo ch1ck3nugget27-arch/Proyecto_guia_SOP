@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="portada">
+  <h1>Guía de <em>Sistemas Operativos</em></h1>
+  <p>Aprende primero cómo funciona una computadora y luego aplícalo al servidor físico de nuestra universidad.</p>
+  <a class="boton" href="/hardware">Empezar la guía</a>
+</section>
+<div class="rejilla">
+  <a class="tarjeta" href="/hardware"><b class="numero">1</b><h2>La computadora</h2><p>Funciones de cada parte y su relación con el sistema operativo.</p></a>
+  <a class="tarjeta" href="/servidor"><b class="numero">2</b><h2>El servidor</h2><p>Qué es un servidor físico y la ficha técnica del nuestro.</p></a>
+  <a class="tarjeta" href="/videos"><b class="numero">▶</b><h2>Videos</h2><p>Explicaciones de YouTube ordenadas por tema.</p></a>
+</div>
+{% endblock %}
