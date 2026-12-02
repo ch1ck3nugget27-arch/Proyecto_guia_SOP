@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_macros.html" import enlaces %}
+{% block titulo %}Videos{% endblock %}
+{% block contenido %}
+<h1>Videos explicativos por tema</h1>
+<p>Son videos públicos de YouTube de terceros; se abren en una pestaña nueva.</p>
+<div class="rejilla">
+  {% for tema, lista in grupos %}<section class="tarjeta"><h2>{{ tema }}</h2>{{ enlaces(lista) }}</section>{% endfor %}
+</div>
+{% endblock %}
