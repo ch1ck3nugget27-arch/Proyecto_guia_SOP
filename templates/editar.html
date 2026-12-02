@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Editar servidor{% endblock %}
+{% block contenido %}
+<h1>Datos del servidor</h1>
+<p>Completa lo que conozcas; puedes volver a editarlo después. No escribas contraseñas ni claves de acceso.</p>
+<form method="post" action="/servidor/editar" class="tarjeta">
+  {% for clave, etiqueta, ejemplo in campos %}
+  <label for="{{ clave }}">{{ etiqueta }}</label>
+  {% if clave in ['servicios', 'observaciones'] %}
+  <textarea id="{{ clave }}" name="{{ clave }}" rows="3" maxlength="{{ maximo }}" placeholder="{{ ejemplo }}">{{ datos.get(clave, '') }}</textarea>
+  {% else %}
+  <input id="{{ clave }}" name="{{ clave }}" maxlength="{{ maximo }}" placeholder="{{ ejemplo }}" value="{{ datos.get(clave, '') }}">
+  {% endif %}
+  {% endfor %}
+  <button class="boton" type="submit">Guardar</button>
+  <a href="/servidor">Cancelar</a>
+</form>
+{% endblock %}
