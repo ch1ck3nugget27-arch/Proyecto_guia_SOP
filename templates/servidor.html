@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}El servidor{% endblock %}
+{% block contenido %}
+{% if guardado %}<p class="aviso" role="status">Datos del servidor guardados.</p>{% endif %}
+<p class="etiqueta">Parte 2</p>
+<h1>Del computador al servidor físico</h1>
+<p>Un servidor tiene las mismas partes que viste en la <a href="/hardware">parte 1</a>, pero está diseñado para atender a muchos usuarios a la vez, sin interrupciones. Es <em>físico</em> cuando se trata de un equipo real, instalado en un lugar concreto.</p>
+<div class="tabla"><table>
+  <thead><tr><th>Aspecto</th><th>PC de escritorio</th><th>Servidor físico</th></tr></thead>
+  <tbody>{% for a, pc, srv in comparacion %}<tr><th>{{ a }}</th><td>{{ pc }}</td><td>{{ srv }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<h2>Ficha del servidor de nuestra universidad</h2>
+<dl class="ficha">
+  {% for clave, etiqueta, _ in campos %}
+  <div><dt>{{ etiqueta }}</dt>
+    <dd {% if not datos.get(clave) %}class="vacio"{% endif %}>{{ datos.get(clave) or 'Pendiente de completar' }}</dd></div>
+  {% endfor %}
+</dl>
+<a class="boton" href="/servidor/editar">Ingresar o editar datos</a>
+<p><a href="/videos">Ver videos sobre servidores →</a></p>
+{% endblock %}
