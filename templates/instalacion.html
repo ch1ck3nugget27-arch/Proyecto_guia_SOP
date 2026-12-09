@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import enlaces %}
+{% block titulo %}Instalar y particionar{% endblock %}
+{% block contenido %}
+<p class="etiqueta">Parte 3</p>
+<h1>Instalar sistemas operativos y cuidar tus datos</h1>
+<p>Ahora aplicas lo aprendido: instalar Windows y Linux, tener los dos en una misma PC, respaldar y rescatar información, y particionar discos.</p>
+<p class="aviso">Antes de tocar un disco, copia tus archivos importantes a otro lugar. Un paso mal hecho puede borrar datos para siempre.</p>
+<nav class="indice">
+  {% for t in temas %}<a href="#{{ t.id }}">{{ t.nombre }}</a>{% endfor %}
+</nav>
+<section class="tarjeta">
+  <h2>Cómo abrir el menú de arranque</h2>
+  <p>Al encender el equipo, pulsa varias veces la tecla de tu marca para elegir el USB. Cambia según el modelo; si no funciona, busca el modelo exacto de tu equipo.</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Marca</th><th>Tecla</th></tr></thead>
+    <tbody>{% for marca, tecla in teclas %}<tr><th>{{ marca }}</th><td>{{ tecla }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% for t in temas %}
+<article class="tarjeta" id="{{ t.id }}">
+  <h2>{{ t.nombre }}</h2>
+  <p><strong>{{ t.resumen }}</strong></p>
+  {% if t.tabla %}
+  <div class="tabla"><table>
+    <thead><tr>{% for h in t.tabla.cabecera %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for fila in t.tabla.filas %}<tr><th>{{ fila[0] }}</th>{% for c in fila[1:] %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+  <h3>Antes de empezar</h3>
+  <ul>{% for a in t.antes %}<li>{{ a }}</li>{% endfor %}</ul>
+  <h3>Paso a paso</h3>
+  <ol class="pasos">
+    {% for titulo, texto in t.pasos %}<li><b>{{ titulo }}.</b> {{ texto|safe }}</li>{% endfor %}
+  </ol>
+  <p class="aviso">⚠ {{ t.cuidado }}</p>
+  {% if t.extra %}<p class="nota"><b>Consejo:</b> {{ t.extra }}</p>{% endif %}
+  <h3>Videos paso a paso</h3>
+  {{ enlaces(t.videos) }}
+</article>
+{% endfor %}
+<p><a href="/videos">Ver todos los videos →</a></p>
+{% endblock %}
