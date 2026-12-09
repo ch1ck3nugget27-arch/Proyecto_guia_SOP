@@ -67,10 +67,16 @@ async def editar_servidor(request):
                   maximo=MAX_CARACTERES)
 
 
+async def instalacion(request):
+    return pagina(request, "instalacion.html", activa="instalacion",
+                  temas=contenido.INSTALACION, teclas=contenido.TECLAS_ARRANQUE)
+
+
 async def videos(request):
     grupos = [(c["nombre"], c["videos"]) for c in contenido.COMPONENTES]
     grupos.append(("Sistema operativo", contenido.SISTEMA_OPERATIVO["videos"]))
     grupos.append(("Servidores y virtualización", contenido.VIDEOS_SERVIDOR))
+    grupos.extend((t["nombre"], t["videos"]) for t in contenido.INSTALACION)
     return pagina(request, "videos.html", activa="videos", grupos=grupos)
 
 
@@ -79,6 +85,7 @@ app = Starlette(routes=[
     Route("/hardware", hardware),
     Route("/servidor", servidor),
     Route("/servidor/editar", editar_servidor, methods=["GET", "POST"]),
+    Route("/instalacion", instalacion),
     Route("/videos", videos),
     Mount("/static", StaticFiles(directory=BASE / "static"), name="static"),
 ])
