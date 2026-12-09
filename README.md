@@ -33,4 +33,6 @@ La instalación de dependencias necesita internet la primera vez.
 
 ## Importante antes de publicarlo en una red
 
-La página **no tiene inicio de sesión**: cualquiera que pueda abrirla puede editar los datos del servidor. En localhost solo la ves tú. No uses `--host 0.0.0.0` ni la publiques en internet sin agregar antes usuarios y contraseña.
+La página **no tiene inicio de sesión**: cualquiera que pueda abrirla puede editar los datos
+del servidor. En localhost solo la ves tú. No uses `--host 0.0.0.0` ni la publiques en
+internet sin agregar antes usuarios y contraseña.
