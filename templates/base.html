@@ -8,9 +8,9 @@
 </head>
 <body>
   <header>
-    <a class="marca" href="/"><span>UFT</span> Universidad Franz Tamayo</a>
+    <a class="marca" href="/" aria-label="Inicio · Unifranz"><img src="/static/logo-unifranz.png" alt="Unifranz · Innovación en educación"></a>
     <nav>
-      {% for clave, url, texto in [('inicio','/','Inicio'), ('hardware','/hardware','1. La computadora'), ('servidor','/servidor','2. El servidor'), ('videos','/videos','Videos')] %}
+      {% for clave, url, texto in [('inicio','/','Inicio'), ('hardware','/hardware','1. La computadora'), ('servidor','/servidor','2. El servidor'), ('instalacion','/instalacion','3. Instalar y particionar'), ('videos','/videos','Videos')] %}
       <a href="{{ url }}" {% if activa == clave %}class="activa" aria-current="page"{% endif %}>{{ texto }}</a>
       {% endfor %}
     </nav>
